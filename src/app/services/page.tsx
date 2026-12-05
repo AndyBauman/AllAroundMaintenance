@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CtaBand from "@/components/CtaBand";
-import FAQJsonLd from "@/components/FAQJsonLd";
-import FAQSection from "@/components/FAQSection";
+import FAQBlock from "@/components/FAQBlock";
 import JsonLd from "@/components/JsonLd";
 import LastUpdated from "@/components/LastUpdated";
 import ServiceIcon from "@/components/ServiceIcon";
@@ -36,7 +35,6 @@ export default function ServicesPage() {
           dateModified: pageDate("/services"),
         })}
       />
-      <FAQJsonLd faqs={SERVICES_PAGE_FAQS} />
       <Breadcrumbs items={[{ label: "Services", href: "/services" }]} />
 
       <section className="bg-white pb-6 pt-6">
@@ -87,7 +85,7 @@ export default function ServicesPage() {
         </section>
       ))}
 
-      <FAQSection faqs={SERVICES_PAGE_FAQS} heading="Services FAQ" />
+      <FAQBlock groups={[{ heading: "Services FAQ", faqs: SERVICES_PAGE_FAQS }]} />
       <CtaBand />
       <LastUpdated date={pageDate("/services")} />
     </main>

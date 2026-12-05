@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  HEARD_OPTIONS,
-  REFERRAL_HEARD,
+  HEARD_ABOUT_OPTIONS,
   US_STATES,
   checkboxServicesFor,
   checkboxServicesForSlug,
@@ -19,7 +18,7 @@ function validLead(overrides: Record<string, unknown> = {}) {
     name: "Jordan Lee",
     email: "jordan@example.com",
     phone: "(503) 555-0199",
-    heard_from: "Google",
+    heard_about: "Google search",
     heard_detail: "",
     services: ["Gutter Cleaning", "Not a service"],
     street: "1 Main St",
@@ -61,16 +60,16 @@ describe("quoteLeadSchema", () => {
   });
 
   it("reports the first problem on each required field", () => {
-    const parsed = quoteLeadSchema.safeParse(validLead({ name: " ", email: "nope", phone: "503", heard_from: "", message: "" }));
+    const parsed = quoteLeadSchema.safeParse(validLead({ name: " ", email: "nope", phone: "503", heard_about: "", message: "" }));
     expect(parsed.success).toBe(false);
     if (!parsed.success) {
       expect(leadFieldErrors(parsed.error)).toMatchObject({
         name: "Enter your name.",
         email: "Enter a valid email address.",
         phone: "Enter a 10-digit phone number.",
-        heard_from: "Select how you heard about us.",
         message: "Tell us how we can help.",
       });
+      expect(leadFieldErrors(parsed.error).heard_about).toBeUndefined();
     }
   });
 
@@ -79,15 +78,23 @@ describe("quoteLeadSchema", () => {
     expect(parsed.success).toBe(false);
   });
 
-  it("accepts Facebook and stores a referral name or code", () => {
-    expect(HEARD_OPTIONS).toContain("Facebook");
-    expect(HEARD_OPTIONS).not.toContain("KVN Referral");
-    const facebook = quoteLeadSchema.parse(validLead({ heard_from: "Facebook" }));
-    expect(facebook.heard_from).toBe("Facebook");
-    const missing = quoteLeadSchema.safeParse(validLead({ heard_from: REFERRAL_HEARD, referral: " " }));
+  it("stores how they found us and keeps the legacy heard_from bucket", () => {
+    expect(HEARD_ABOUT_OPTIONS).toContain("ChatGPT / AI assistant");
+    expect(HEARD_ABOUT_OPTIONS).toContain("Facebook");
+    const blank = quoteLeadSchema.parse(validLead({ heard_about: "" }));
+    expect(blank.heard_about).toBeNull();
+    expect(blank.heard_from).toBe("Not specified");
+    const maps = quoteLeadSchema.parse(validLead({ heard_about: "Google Maps" }));
+    expect(maps.heard_about).toBe("Google Maps");
+    expect(maps.heard_from).toBe("Google");
+    const ai = quoteLeadSchema.parse(validLead({ heard_about: "ChatGPT / AI assistant" }));
+    expect(ai.heard_about).toBe("ChatGPT / AI assistant");
+    expect(ai.heard_from).toBe("ChatGPT / AI assistant");
+    const missing = quoteLeadSchema.safeParse(validLead({ heard_about: "Referral from a friend", referral: " " }));
     expect(missing.success).toBe(false);
     if (!missing.success) expect(leadFieldErrors(missing.error).referral).toBe("Enter the referral or referral code.");
-    const referred = quoteLeadSchema.parse(validLead({ heard_from: REFERRAL_HEARD, referral: "Jane Smith", heard_detail: "Neighbor" }));
+    const referred = quoteLeadSchema.parse(validLead({ heard_about: "Referral partner", referral: "Jane Smith", heard_detail: "Neighbor" }));
+    expect(referred.heard_from).toBe("Referral");
     expect(referred.heard_detail).toBe("Jane Smith — Neighbor");
     expect("referral" in referred).toBe(false);
   });

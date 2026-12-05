@@ -47,6 +47,17 @@ Drafts live in `src/data/guides/drafts.ts` and are not built until reviewed:
 - [ ] Confirm or correct Stage 6 `localNotes` for the first ten cities (Vancouver → Hillsboro) in `src/data/city-local.ts`.
 - [ ] Projects/reviews tagged by city + service so gated service-in-city pages (`gutter-cleaning-*-wa/or`, `moss-removal-*-wa/or`) can generate.
 
+## AEO boost (2026-12-05)
+
+- [ ] *The Columbian* article URL and date. The about-page sentence stays off the site until both exist.
+- [ ] Angi profile URL, current rating, review count, and the date checked. Same for Facebook, Nextdoor, Yelp, and BBB if those profiles are claimed.
+- [ ] 15–25 reviews exported verbatim from Angi (Google once that profile is restored), each tagged with city and service.
+- [ ] Company-records numbers for `src/data/stats.ts` (at least three). Candidates: jobs completed last 12 months, gutter cleanings last 12 months, share of moss jobs re-treated under the 6-month guarantee, HOA communities served, median days from estimate to job.
+- [ ] Is "most work booked within 2–3 days" still true this season?
+- [ ] Which domain `allaroundmaintenance.com` points to today, and who controls its DNS. On 2026-12-05, HTTP from `64.98.135.58` returned a 302 to the www site, and HTTPS on that host timed out.
+- [ ] Fir and maple leaf-drop timing for the maintenance calendar (crew knowledge).
+- [ ] Apply `supabase/migrations/20261205140000_site_leads_heard_about.sql` before leads from this branch are saved. Until then, a quote insert that includes `heard_about` will fail.
+
 ## Off-site (not in-repo, but must match before publishing address/hours)
 
 See `docs/AAM-SEO-GEO-AEO.md` §10. Angi vs Birdeye still disagree on ZIP and closing time — resolve listings before Stage 1 emits those fields on the site.

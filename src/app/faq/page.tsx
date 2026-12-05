@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CtaBand from "@/components/CtaBand";
-import FAQJsonLd from "@/components/FAQJsonLd";
-import FAQSection from "@/components/FAQSection";
+import FAQBlock from "@/components/FAQBlock";
 import { reachUsText } from "@/lib/business-facts";
 import { FAQ_TOPICS, HOME_FAQS } from "@/lib/faqs";
 import { socialMeta } from "@/lib/social";
@@ -28,11 +27,12 @@ export default function FaqPage() {
           <p className="mt-4 text-lg text-gray-600">Straight answers about how we work, where we work and what to expect.</p>
         </div>
       </section>
-      <FAQJsonLd faqs={HOME_FAQS} />
-      <FAQSection faqs={HOME_FAQS} heading="Working With All Around Maintenance" />
-      {FAQ_TOPICS.map((topic) => (
-        <FAQSection key={topic.heading} faqs={topic.faqs} heading={topic.heading} />
-      ))}
+      <FAQBlock
+        groups={[
+          { heading: "Working With All Around Maintenance", faqs: HOME_FAQS },
+          ...FAQ_TOPICS.map((topic) => ({ heading: topic.heading, faqs: topic.faqs })),
+        ]}
+      />
       <CtaBand heading="Still Have a Question?" text={`${reachUsText()}. We respond the same day.`} />
     </main>
   );

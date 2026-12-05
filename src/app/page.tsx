@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AudienceBands from "@/components/AudienceBands";
 import Contact from "@/components/Contact";
-import FAQJsonLd from "@/components/FAQJsonLd";
-import FAQSection from "@/components/FAQSection";
+import FAQBlock from "@/components/FAQBlock";
 import Hero from "@/components/Hero";
 import JsonLd from "@/components/JsonLd";
 import LastUpdated from "@/components/LastUpdated";
@@ -92,8 +91,7 @@ export default function Home() {
       <ServiceAreas />
       <ReviewRatingLine className="mx-auto max-w-7xl px-4 pb-2 text-center text-sm text-gray-600 sm:px-6 lg:px-8" />
       <ReviewGrid reviews={REVIEWS} heading="Customer reviews" limit={6} />
-      <FAQJsonLd faqs={HOME_PAGE_FAQS} />
-      <FAQSection faqs={HOME_PAGE_FAQS} heading="Home Maintenance FAQ: Portland & Vancouver" />
+      <FAQBlock groups={[{ heading: "Home Maintenance FAQ: Portland & Vancouver", faqs: HOME_PAGE_FAQS }]} />
       <Contact />
       <LastUpdated date={pageDate("/")} />
     </main>

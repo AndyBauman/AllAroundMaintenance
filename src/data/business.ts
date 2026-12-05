@@ -63,6 +63,7 @@ export const business = {
     bbb: "",
     angi: "",
     nextdoor: "",
+    birdeye: "",
     youtube: "",
     x: "",
     pinterest: "",
@@ -96,8 +97,30 @@ export function phoneHref(e164: string): string {
   return `tel:${e164}`;
 }
 
+const PROFILE_LABELS: Record<keyof typeof business.profiles, string> = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  google: "Google",
+  yelp: "Yelp",
+  bbb: "BBB",
+  angi: "Angi",
+  nextdoor: "Nextdoor",
+  birdeye: "Birdeye",
+  youtube: "YouTube",
+  x: "X",
+  pinterest: "Pinterest",
+};
+
+/** Claimed profiles only. Empty URLs are omitted from sameAs and the footer. */
+export function publicProfiles(): { label: string; url: string }[] {
+  return (Object.keys(PROFILE_LABELS) as (keyof typeof business.profiles)[]).flatMap((key) => {
+    const url = business.profiles[key].trim();
+    return url ? [{ label: PROFILE_LABELS[key], url }] : [];
+  });
+}
+
 export function profileUrls(): string[] {
-  return Object.values(business.profiles).filter((url) => Boolean(url.trim()));
+  return publicProfiles().map((profile) => profile.url);
 }
 
 export function hasPublicAddress(): boolean {

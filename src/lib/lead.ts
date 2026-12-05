@@ -1,9 +1,40 @@
 import { z } from "zod";
 import { detectSpam } from "@/lib/spam-guard";
 
-/** How the visitor found the company. Referral reveals a name-or-code field. */
-export const HEARD_OPTIONS = ["Google", "Facebook", "Referral", "Word of Mouth Referral", "Other"] as const;
-export const REFERRAL_HEARD = "Referral";
+/**
+ * Optional "How did you find us?" answers. Stored as site_leads.heard_about.
+ * Referral answers still ask for a name or code.
+ */
+export const HEARD_ABOUT_OPTIONS = [
+  "Google search",
+  "Google Maps",
+  "ChatGPT / AI assistant",
+  "Facebook",
+  "Instagram",
+  "Nextdoor",
+  "Angi",
+  "Referral from a friend",
+  "Referral partner",
+  "Saw our truck/yard sign",
+  "Past customer",
+  "Other",
+] as const;
+
+const REFERRAL_SOURCES = new Set<string>(["Referral from a friend", "Referral partner"]);
+
+/** Legacy site_leads.heard_from is NOT NULL. New answers are folded into the old buckets. */
+export function legacyHeardFrom(heardAbout: string | null): string {
+  if (!heardAbout) return "Not specified";
+  if (heardAbout === "Google search" || heardAbout === "Google Maps") return "Google";
+  if (heardAbout === "Facebook" || heardAbout === "Instagram") return "Facebook";
+  if (REFERRAL_SOURCES.has(heardAbout)) return "Referral";
+  if (heardAbout === "Other") return "Other";
+  return heardAbout;
+}
+
+export function isReferralSource(value: string | null): boolean {
+  return Boolean(value && REFERRAL_SOURCES.has(value));
+}
 
 export const QUOTE_SERVICES = [
   "HOA Services",
@@ -78,7 +109,7 @@ export const US_STATES: ReadonlyArray<readonly [string, string]> = [
   ["WY", "Wyoming"],
 ];
 
-const HEARD = new Set<string>(HEARD_OPTIONS);
+const HEARD_ABOUT = new Set<string>(HEARD_ABOUT_OPTIONS);
 const SERVICES = new Set<string>(QUOTE_SERVICES);
 const STATE_ABBRS = new Set(US_STATES.map(([abbr]) => abbr));
 
@@ -180,7 +211,13 @@ export const quoteLeadSchema = z.object({
     asText,
     z.string().refine((value) => nationalPhoneDigits(value).length === 10, "Enter a 10-digit phone number."),
   ),
-  heard_from: z.preprocess(asText, z.string().refine((value) => HEARD.has(value), "Select how you heard about us.")),
+  heard_about: z.preprocess(
+    asText,
+    z
+      .string()
+      .refine((value) => value === "" || HEARD_ABOUT.has(value), "Choose a listed source.")
+      .transform((value) => value || null),
+  ),
   referral: optionalText(200, "Keep this to 200 characters."),
   heard_detail: optionalText(200, "Keep this to 200 characters."),
   services: z.preprocess(
@@ -228,20 +265,21 @@ export const quoteLeadSchema = z.object({
     return Number.isFinite(number) ? number : null;
   }, z.number().nullable()),
 }).superRefine((value, ctx) => {
-  if (value.heard_from === REFERRAL_HEARD && !value.referral) {
+  if (isReferralSource(value.heard_about) && !value.referral) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["referral"], message: "Enter the referral or referral code." });
   }
-}).transform(({ referral, heard_detail, ...lead }) => ({
+}).transform(({ referral, heard_detail, heard_about, ...lead }) => ({
   ...lead,
-  heard_detail:
-    lead.heard_from === REFERRAL_HEARD
-      ? [referral, heard_detail].filter(Boolean).join(" — ") || null
-      : heard_detail,
+  heard_about,
+  heard_from: legacyHeardFrom(heard_about),
+  heard_detail: isReferralSource(heard_about)
+    ? [referral, heard_detail].filter(Boolean).join(" — ") || null
+    : heard_detail,
 }));
 
 export type QuoteLead = z.infer<typeof quoteLeadSchema>;
 
-export const LEAD_FIELDS = ["name", "email", "phone", "heard_from", "referral", "heard_detail", "street", "city", "state", "zip", "message"] as const;
+export const LEAD_FIELDS = ["name", "email", "phone", "heard_about", "referral", "heard_detail", "street", "city", "state", "zip", "message"] as const;
 export type LeadField = (typeof LEAD_FIELDS)[number];
 
 export function leadFieldErrors(error: z.ZodError): Partial<Record<LeadField, string>> {

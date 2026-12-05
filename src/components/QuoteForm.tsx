@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { PHONE, PHONE_HREF, PHONE_WA, PHONE_WA_HREF } from "@/lib/constants";
 import {
-  HEARD_OPTIONS,
-  REFERRAL_HEARD,
+  HEARD_ABOUT_OPTIONS,
+  isReferralSource,
   QUOTE_SERVICES,
   US_STATES,
   captureAttribution,
@@ -24,7 +24,7 @@ const FIELD_IDS: Record<LeadField, string> = {
   name: "qf-name",
   email: "qf-email",
   phone: "qf-phone",
-  heard_from: "qf-heard",
+  heard_about: "qf-heard",
   referral: "qf-referral",
   heard_detail: "qf-heard-detail",
   street: "qf-street",
@@ -131,8 +131,8 @@ export default function QuoteForm({
       name,
       email,
       phone,
-      heard_from: heardFrom,
-      referral: heardFrom === REFERRAL_HEARD ? referral : "",
+      heard_about: heardFrom,
+      referral: isReferralSource(heardFrom) ? referral : "",
       heard_detail: heardDetail,
       services,
       street: compact ? "" : street,
@@ -286,33 +286,34 @@ export default function QuoteForm({
             <FieldError id={FIELD_IDS.phone} error={errors.phone} />
           </div>
           <div>
-            <RequiredLabel htmlFor={FIELD_IDS.heard_from}>How did you hear about us?</RequiredLabel>
+            <label htmlFor={FIELD_IDS.heard_about} className={labelClass}>
+              How did you find us?
+            </label>
             <select
-              id={FIELD_IDS.heard_from}
-              name="heard_from"
-              required
+              id={FIELD_IDS.heard_about}
+              name="heard_about"
               value={heardFrom}
               onChange={(event) => {
                 const next = event.target.value;
                 setHeardFrom(next);
-                if (next !== REFERRAL_HEARD) setReferral("");
-                clearError("heard_from");
+                if (!isReferralSource(next)) setReferral("");
+                clearError("heard_about");
                 clearError("referral");
               }}
-              aria-invalid={invalid("heard_from")}
-              aria-describedby={described("heard_from")}
+              aria-invalid={invalid("heard_about")}
+              aria-describedby={described("heard_about")}
               className={inputClass}
             >
-              <option value="">Select one</option>
-              {HEARD_OPTIONS.map((option) => (
+              <option value="">Select one (optional)</option>
+              {HEARD_ABOUT_OPTIONS.map((option) => (
                 <option key={option} value={option}>
                   {option}
                 </option>
               ))}
             </select>
-            <FieldError id={FIELD_IDS.heard_from} error={errors.heard_from} />
+            <FieldError id={FIELD_IDS.heard_about} error={errors.heard_about} />
           </div>
-          {heardFrom === REFERRAL_HEARD ? (
+          {isReferralSource(heardFrom) ? (
             <div className="sm:col-span-2">
               <RequiredLabel htmlFor={FIELD_IDS.referral}>Referral or referral code</RequiredLabel>
               <input

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Phone } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import FAQJsonLd from "@/components/FAQJsonLd";
-import FAQSection from "@/components/FAQSection";
+import FAQBlock from "@/components/FAQBlock";
 import JsonLd from "@/components/JsonLd";
 import LastUpdated from "@/components/LastUpdated";
 import LeadCapture from "@/components/LeadCapture";
@@ -35,7 +34,6 @@ export default function FreeEstimatePage() {
           dateModified: pageDate("/free-estimate"),
         })}
       />
-      <FAQJsonLd faqs={ESTIMATE_FAQS} />
       <Breadcrumbs items={[{ label: "Free Estimate", href: "/free-estimate" }]} />
 
       <section className="pb-20 pt-4">
@@ -88,7 +86,7 @@ export default function FreeEstimatePage() {
         </div>
       </section>
 
-      <FAQSection faqs={ESTIMATE_FAQS} heading="Estimate FAQ" />
+      <FAQBlock groups={[{ heading: "Estimate FAQ", faqs: ESTIMATE_FAQS }]} />
       <LastUpdated date={pageDate("/free-estimate")} />
     </main>
   );

@@ -9,8 +9,7 @@ import { serviceSchema } from "@/lib/schema";
 import { SERVICES, getServiceBySlug } from "@/lib/services";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CtaBand from "@/components/CtaBand";
-import FAQJsonLd from "@/components/FAQJsonLd";
-import FAQSection from "@/components/FAQSection";
+import FAQBlock from "@/components/FAQBlock";
 import JsonLd from "@/components/JsonLd";
 import LastUpdated from "@/components/LastUpdated";
 import LeadCapture from "@/components/LeadCapture";
@@ -318,12 +317,7 @@ export default function CityPage({ citySlug, focus = "home" }: { citySlug: strin
         </section>
       ) : null}
 
-      {faqs.length > 0 ? (
-        <>
-          <FAQJsonLd faqs={faqs} />
-          <FAQSection faqs={faqs} heading={`${noun} FAQ: ${label}`} />
-        </>
-      ) : null}
+      <FAQBlock groups={[{ heading: `${noun} FAQ: ${label}`, faqs }]} />
       <LastUpdated date={updated} />
     </main>
   );

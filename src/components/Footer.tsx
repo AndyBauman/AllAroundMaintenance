@@ -5,6 +5,7 @@ import {
   hasPublicAddress,
   hoursDisplayLines,
   phoneDisplay,
+  publicProfiles,
 } from "@/data/business";
 import {
   ESTIMATE_PATH,
@@ -13,7 +14,6 @@ import {
   PHONE_HREF,
   PHONE_WA,
   PHONE_WA_HREF,
-  SOCIAL,
 } from "@/lib/constants";
 import { LANGUAGE_PAGES } from "@/data/languages";
 import { CREDENTIALS } from "@/lib/business-facts";
@@ -26,6 +26,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   const featured = SERVICES.filter((s) => s.popular || s.group !== "home").slice(0, 12);
   const email = business.email.trim();
+  const profiles = publicProfiles();
   const sms = business.smsNumber.trim();
   const hours = hoursDisplayLines();
 
@@ -139,18 +140,17 @@ export default function Footer() {
               <li><Link href="/hoa-maintenance" className={linkClass}>HOA Maintenance</Link></li>
               <li><Link href="/service-areas" className={linkClass}>All Service Areas</Link></li>
               <li><Link href={ESTIMATE_PATH} className={linkClass}>Get a Free Estimate</Link></li>
-              {SOCIAL.facebook ? (
-                <li>
-                  <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    Facebook
-                  </a>
-                </li>
-              ) : null}
-              {SOCIAL.instagram ? (
-                <li>
-                  <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    Instagram
-                  </a>
+              {profiles.length > 0 ? (
+                <li className="pt-2 text-sm text-gray-300">
+                  Find us on{" "}
+                  {profiles.map((profile, index) => (
+                    <span key={profile.url}>
+                      {index > 0 ? ", " : null}
+                      <a href={profile.url} target="_blank" rel="noopener noreferrer" className="text-white transition-colors hover:text-accent">
+                        {profile.label}
+                      </a>
+                    </span>
+                  ))}
                 </li>
               ) : null}
             </ul>

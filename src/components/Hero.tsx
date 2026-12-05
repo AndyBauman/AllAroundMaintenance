@@ -65,11 +65,11 @@ export default function Hero() {
           </div>
 
           <h1 className="[text-shadow:0_2px_12px_rgb(0_0_0/0.55)] font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:whitespace-nowrap lg:text-6xl">
-            Roof, Gutter, <span className="whitespace-nowrap">Siding &amp; Deck</span>
+            Roof, Gutter, <span className="whitespace-nowrap">Siding &amp; Deck </span>
             <br />
-            <span className="text-accent">Repair &amp; Maintenance</span>
+            <span className="text-accent">Repair &amp; Maintenance </span>
             <br />
-            Portland &amp; Vancouver
+            in Portland &amp; Vancouver
           </h1>
 
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.6)] sm:text-xl">

@@ -7,8 +7,7 @@ import { serviceSchema } from "@/lib/schema";
 import { serviceFaqs } from "@/lib/faqs";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import FAQSection from "@/components/FAQSection";
-import FAQJsonLd from "@/components/FAQJsonLd";
+import FAQBlock from "@/components/FAQBlock";
 import LastUpdated from "@/components/LastUpdated";
 import LeadCapture from "@/components/LeadCapture";
 import ReviewGrid from "@/components/ReviewGrid";
@@ -67,7 +66,7 @@ export default function ServicePage({ serviceSlug }: { serviceSlug: string }) {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h1 className="font-display text-4xl font-extrabold text-white sm:text-5xl lg:text-6xl">
-              {svc.heroHeading}
+              {`${svc.heroHeading} `}
               <br />
               <span className="text-accent">in Portland &amp; Vancouver</span>
             </h1>
@@ -264,8 +263,7 @@ export default function ServicePage({ serviceSlug }: { serviceSlug: string }) {
         </section>
       ) : null}
 
-      <FAQJsonLd faqs={svc.faqs} />
-      <FAQSection faqs={faqs} heading={`${svc.shortTitle} FAQ`} />
+      <FAQBlock groups={[{ heading: `${svc.shortTitle} FAQ`, faqs }]} />
       <LastUpdated date={updated} />
     </main>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CtaBand from "@/components/CtaBand";
-import FAQSection from "@/components/FAQSection";
+import FAQBlock from "@/components/FAQBlock";
 import { SERVICE_ZIPS } from "@/data/city-local";
 import { ROOF_CITY_SLUGS, citiesInState, cityLabel, cityPath, getCity, roofCityPath, type CityData } from "@/lib/cities";
 import { PHONE, PHONE_HREF, PHONE_WA, PHONE_WA_HREF } from "@/lib/constants";
@@ -134,7 +134,7 @@ export default function ServiceAreasPage() {
         </section>
       ) : null}
 
-      <FAQSection faqs={SERVICE_AREA_FAQS} heading="Service Area FAQ" />
+      <FAQBlock groups={[{ heading: "Service Area FAQ", faqs: SERVICE_AREA_FAQS }]} />
       <CtaBand heading="Not Sure If We Cover Your Area?" text="Call and ask. If you're in or near the Portland or Vancouver metro, the answer is probably yes." />
     </main>
   );

@@ -5,8 +5,7 @@ import Link from "next/link";
 import { CircleCheck } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CtaBand from "@/components/CtaBand";
-import FAQJsonLd from "@/components/FAQJsonLd";
-import FAQSection from "@/components/FAQSection";
+import FAQBlock from "@/components/FAQBlock";
 import JsonLd from "@/components/JsonLd";
 import LastUpdated from "@/components/LastUpdated";
 import { business, hasPublicAddress, hoursDisplayLines } from "@/data/business";
@@ -114,7 +113,6 @@ export default function AboutPage() {
           dateModified: pageDate("/about-us"),
         })}
       />
-      <FAQJsonLd faqs={ABOUT_FAQS} />
       <Breadcrumbs items={[{ label: "About Us", href: "/about-us" }]} />
 
       <section className="relative overflow-hidden bg-brand-dark py-16 sm:py-24">
@@ -160,10 +158,6 @@ export default function AboutPage() {
                 homes. We&apos;re licensed, bonded and insured in both Oregon
                 and Washington, so the same crew can take care of you on either
                 side of the river.
-              </p>
-              <p className="mt-4 leading-relaxed text-gray-700">
-                Our work has been featured on the front page of the Business
-                section of <em>The Columbian</em>.
               </p>
               <p className="mt-6">
                 <Link
@@ -240,7 +234,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <FAQSection faqs={ABOUT_FAQS} heading="Questions About Us" />
+      <FAQBlock groups={[{ heading: "Questions About Us", faqs: ABOUT_FAQS }]} />
       <CtaBand
         heading="Let's Take a Look"
         text="Tell us what's going on with the house. Estimates are free, itemized and come with no obligation."
