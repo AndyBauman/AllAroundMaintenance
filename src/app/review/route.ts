@@ -1,7 +1,6 @@
 import { trackedForwardHtml } from "@/lib/tracked-forward";
 
-const GOOGLE_REVIEW_URL =
-  "https://search.google.com/local/writereview?placeid=ChIJVVUJJV0wLVQRgzSgZKiUExk";
+const GOOGLE_REVIEW_URL = "https://g.page/r/CSv3rsqIVigLEAE/review";
 
 export function GET() {
   return new Response(trackedForwardHtml("Opening the Google review form…", GOOGLE_REVIEW_URL), {
