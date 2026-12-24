@@ -10,9 +10,13 @@ export const AD_AREAS: Record<string, string> = {
   "clark-county": "in Vancouver & Clark County",
   "felida-salmon-creek": "in Felida & Salmon Creek",
   camas: "in Camas, WA",
+  portland: "in Portland, OR",
   "portland-area": "in the Portland Area",
+  "west-hills": "in the Portland West Hills",
   "west-side": "in Lake Oswego, West Linn & Beaverton",
   "lake-oswego": "in Lake Oswego, OR",
   "west-linn": "in West Linn, OR",
+  beaverton: "in Beaverton, OR",
   "beaverton-cedar-hills": "in Beaverton & Cedar Hills",
+  "happy-valley": "in Happy Valley, OR",
 };
