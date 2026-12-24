@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
 import { pageDate } from "@/data/content-dates";
+import { gatedServiceCityPages, projectsForPair } from "@/data/service-city";
+import { SERVICE_CITY_CONTENT } from "@/data/service-city-content";
 import { publishedGuides } from "@/data/guides";
 import { publishedLanguagePages } from "@/data/languages";
 import { absoluteUrl, SITE_URL } from "@/lib/constants";
 import { CITIES, ROOF_CITY_SLUGS, cityPath, roofCityPath } from "@/lib/cities";
+import { publishedProjects } from "@/lib/projects";
 import { SERVICES } from "@/lib/services";
 import { hasPublicFile } from "@/lib/assets";
 
@@ -67,12 +70,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: absoluteUrl("/privacy-policy"),
+      lastModified: pageDate("/privacy-policy"),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
       url: absoluteUrl("/guides"),
       lastModified: pageDate("/guides"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
   ];
+
+  const serviceCityPages: MetadataRoute.Sitemap = gatedServiceCityPages().map((p) => ({
+    url: absoluteUrl(`/${p.slug}`),
+    lastModified: SERVICE_CITY_CONTENT[p.slug]!.updated,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+    images: projectsForPair(p).flatMap((job) => job.photos.map((ph) => img(ph.src))),
+  }));
+
+  const projectPages: MetadataRoute.Sitemap = publishedProjects().map((p) => ({
+    url: absoluteUrl(`/projects/${p.slug}`),
+    lastModified: p.updated,
+    changeFrequency: "yearly" as const,
+    priority: 0.5,
+    images: p.photos.map((ph) => img(ph.src)),
+  }));
 
   const guidePages: MetadataRoute.Sitemap = publishedGuides().map((g) => ({
     url: absoluteUrl(`/${g.slug}`),
@@ -109,5 +134,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticPages, ...servicePages, ...guidePages, ...languagePages, ...cityPages, ...roofCityPages];
+  return [...staticPages, ...servicePages, ...serviceCityPages, ...guidePages, ...languagePages, ...cityPages, ...roofCityPages, ...projectPages];
 }

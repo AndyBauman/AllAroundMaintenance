@@ -36,7 +36,7 @@ const CENSUS_VANCOUVER = "U.S. Census Bureau QuickFacts / ACS 2019–2023, Vanco
 export const CITY_LOCAL: Record<string, CityLocal> = {
   vancouver: {
     zips: [],
-    updated: "2026-11-26",
+    updated: "2026-12-23",
     topServices: ["gutter-cleaning-gutter-inspection", "moss-removal-portland", "roof-inspection-cleaning-repair", "leaky-roof-repair"],
     projects: [],
     reviews: [],
@@ -85,7 +85,7 @@ export const CITY_LOCAL: Record<string, CityLocal> = {
 
   portland: {
     zips: [],
-    updated: "2026-11-26",
+    updated: "2026-12-23",
     topServices: ["moss-removal-portland", "gutter-cleaning-gutter-inspection", "roof-inspection-cleaning-repair", "deck-cleaning-deck-repair-deck-restoration"],
     projects: [],
     reviews: [],
@@ -506,6 +506,18 @@ export const CITY_REWRITE_PRIORITY = [
   "tigard",
   "hillsboro",
 ] as const;
+
+/**
+ * Links for the public part of a note's source. "NOAA normals: https://..." becomes a link;
+ * anything without a web address is a note to ourselves and must not reach the page.
+ */
+export function publicSources(source: string): { label: string; url: string }[] {
+  return source
+    .split(/;\s+/)
+    .map((part) => part.match(/^(.*?):?\s*(https?:\/\/\S+)\s*$/))
+    .filter((m): m is RegExpMatchArray => m !== null)
+    .map((m) => ({ label: m[1]!.trim() || m[2]!, url: m[2]! }));
+}
 
 export function getCityLocal(slug: string): CityLocal | undefined {
   return CITY_LOCAL[slug];

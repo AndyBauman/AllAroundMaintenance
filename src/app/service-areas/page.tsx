@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import CtaBand from "@/components/CtaBand";
 import FAQSection from "@/components/FAQSection";
 import { SERVICE_ZIPS } from "@/data/city-local";
+import { gatedServiceCityPages, serviceCityLabel } from "@/data/service-city";
 import { ROOF_CITY_SLUGS, citiesInState, cityLabel, cityPath, getCity, roofCityPath, type CityData } from "@/lib/cities";
 import { PHONE, PHONE_HREF, PHONE_WA, PHONE_WA_HREF } from "@/lib/constants";
 import { SERVICE_AREA_FAQS } from "@/lib/faqs";
@@ -67,7 +68,18 @@ export default function ServiceAreasPage() {
           </p>
           <CityGrid cities={citiesInState("WA")} />
 
-          <h3 className="mt-12 text-xl font-bold text-gray-900">Roof maintenance by city</h3>
+          <h3 className="mt-12 text-xl font-bold text-gray-900">Services by city</h3>
+          <ul className="mt-4 flex flex-wrap gap-3">
+            {gatedServiceCityPages().map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`} className="inline-block rounded-full border border-brand/20 bg-brand/10 px-4 py-1.5 text-sm font-semibold text-brand hover:bg-brand/20">
+                  {serviceCityLabel(p)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-10 text-xl font-bold text-gray-900">Roof maintenance by city</h3>
           <ul className="mt-4 flex flex-wrap gap-3">
             {ROOF_CITY_SLUGS.map((slug) => {
               const c = getCity(slug);

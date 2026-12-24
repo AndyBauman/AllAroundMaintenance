@@ -14,10 +14,13 @@ import FAQSection from "@/components/FAQSection";
 import JsonLd from "@/components/JsonLd";
 import LastUpdated from "@/components/LastUpdated";
 import LeadCapture from "@/components/LeadCapture";
+import ProjectCards from "@/components/ProjectCards";
 import ReviewGrid from "@/components/ReviewGrid";
+import ReviewRatingLine from "@/components/ReviewRatingLine";
 import ServiceIcon from "@/components/ServiceIcon";
-import { getCityLocal } from "@/data/city-local";
+import { getCityLocal, publicSources } from "@/data/city-local";
 import { pageDate } from "@/data/content-dates";
+import { serviceCityLabel, serviceCityPagesForCity } from "@/data/service-city";
 import { projectsForCity } from "@/lib/projects";
 import { reviewsForCity } from "@/lib/reviews";
 
@@ -27,6 +30,25 @@ const TRUST = [
   { stat: "Free", label: "Itemized Estimates" },
   { stat: "Same Day", label: "Response" },
 ];
+
+/** Public sources as links. Notes that rest on our own field knowledge show no source line. */
+function NoteSources({ source }: { source: string }) {
+  const links = publicSources(source);
+  if (links.length === 0) return null;
+  return (
+    <p className="mt-2 text-xs text-gray-500">
+      Source:{" "}
+      {links.map((l, i) => (
+        <span key={l.url}>
+          {i > 0 ? "; " : ""}
+          <a href={l.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">
+            {l.label}
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+}
 
 /**
  * One template for both city page types:
@@ -57,6 +79,7 @@ export default function CityPage({ citySlug, focus = "home" }: { citySlug: strin
     city.kind === "county" ? `Communities We Serve in ${city.name}` : `Neighborhoods We Serve in ${city.name}`;
   const reviews = reviewsForCity(city.name);
   const projects = projectsForCity(city.name);
+  const localPages = serviceCityPagesForCity(city.slug);
   const updated = local?.updated ?? pageDate(path);
   const displayTitle = isRoof ? cityRoofTitle(city) : cityHomeTitle(city);
 
@@ -112,6 +135,7 @@ export default function CityPage({ citySlug, focus = "home" }: { citySlug: strin
                 Get a Free Estimate →
               </Link>
             </div>
+            <ReviewRatingLine onDark className="mt-6 text-base text-white/85" />
           </div>
         </div>
       </section>
@@ -150,7 +174,7 @@ export default function CityPage({ citySlug, focus = "home" }: { citySlug: strin
               {local.localNotes.map((note) => (
                 <li key={note.text.slice(0, 64)} className="rounded-xl bg-white p-5 shadow-sm">
                   <p className="text-base leading-relaxed text-gray-800">{note.text}</p>
-                  <p className="mt-2 text-xs text-gray-500">Source: {note.source}</p>
+                  <NoteSources source={note.source} />
                 </li>
               ))}
             </ul>
@@ -180,6 +204,17 @@ export default function CityPage({ citySlug, focus = "home" }: { citySlug: strin
               </Link>
             ))}
           </div>
+          {localPages.length > 0 ? (
+            <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2">
+              {localPages.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.slug}`} className="text-lg font-semibold text-brand hover:underline">
+                    {serviceCityLabel(p)} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <p className="mt-8 text-sm text-gray-600">
             <Link href="/services" className="font-semibold text-brand hover:underline">
               See all services
@@ -301,22 +336,7 @@ export default function CityPage({ citySlug, focus = "home" }: { citySlug: strin
 
       <ReviewGrid reviews={reviews} heading={`Reviews from ${city.name}`} limit={3} />
 
-      {projects.length > 0 ? (
-        <section className="bg-white py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-bold text-gray-900">Projects in {city.name}</h2>
-            <ul className="mt-4 space-y-2">
-              {projects.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/projects/${p.slug}/`} className="font-semibold text-brand hover:underline">
-                    {p.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
+      <ProjectCards projects={projects} heading={`Jobs we did in ${city.name}`} intro="Our photos, not stock." />
 
       {faqs.length > 0 ? (
         <>

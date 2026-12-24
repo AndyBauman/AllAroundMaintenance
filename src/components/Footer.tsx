@@ -139,6 +139,13 @@ export default function Footer() {
               <li><Link href="/hoa-maintenance" className={linkClass}>HOA Maintenance</Link></li>
               <li><Link href="/service-areas" className={linkClass}>All Service Areas</Link></li>
               <li><Link href={ESTIMATE_PATH} className={linkClass}>Get a Free Estimate</Link></li>
+              {business.profiles.google ? (
+                <li>
+                  <a href={business.profiles.google} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    Google Business Profile
+                  </a>
+                </li>
+              ) : null}
               {SOCIAL.facebook ? (
                 <li>
                   <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -190,6 +197,9 @@ export default function Footer() {
             </Link>
             <Link href={ESTIMATE_PATH} className="text-gray-300 transition-colors hover:text-white">
               Contact
+            </Link>
+            <Link href="/privacy-policy" className="text-gray-300 transition-colors hover:text-white">
+              Privacy
             </Link>
           </div>
         </div>

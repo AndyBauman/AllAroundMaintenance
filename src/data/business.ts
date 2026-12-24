@@ -58,7 +58,8 @@ export const business = {
   profiles: {
     facebook: "https://www.facebook.com/allaroundmaintenanceinc/",
     instagram: "https://www.instagram.com/allaroundmaintenance/",
-    google: "",
+    /** Main Google Business Profile (ID 13794115012954143300). Checked live Dec 23, 2026. */
+    google: "https://www.google.com/maps?cid=803987679001638699",
     yelp: "",
     bbb: "",
     angi: "",
@@ -67,13 +68,16 @@ export const business = {
     x: "",
     pinterest: "",
   },
-  /** OWNER — visible HTML only in Stage 3; never emit AggregateRating JSON-LD. */
+  /**
+   * Visible HTML only; never emit AggregateRating JSON-LD.
+   * Read from the live Google profile on Dec 23, 2026. Update value, count and asOf together.
+   */
   rating: {
     source: "Google" as const,
-    value: null as number | null,
-    count: null as number | null,
-    asOf: "",
-    url: "",
+    value: 4.9 as number | null,
+    count: 137 as number | null,
+    asOf: "December 2026",
+    url: "https://search.google.com/local/reviews?placeid=ChIJLRnebPGhlVQRK_euyohWKAs",
   },
   payment: ["Credit card", "Debit card", "Bank transfer", "Check"] as const,
   notOffered: ["Sewer", "Septic", "Foundation work"] as const,

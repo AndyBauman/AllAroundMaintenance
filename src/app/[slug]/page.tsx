@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CITIES, CITY_SUFFIX, ROOF_CITY_PREFIX, ROOF_CITY_SLUGS, cityPath, getCity, roofCityPath } from "@/lib/cities";
-import { SERVICES, getServiceBySlug } from "@/lib/services";
+import { SERVICES } from "@/lib/services";
 import { phoneFor } from "@/lib/constants";
 import CityPage from "@/components/pages/CityPage";
 import GuidePage from "@/components/pages/GuidePage";
@@ -9,6 +9,7 @@ import ServiceCityPage from "@/components/pages/ServiceCityPage";
 import ServicePage from "@/components/pages/ServicePage";
 import { getGuide, publishedGuides } from "@/data/guides";
 import { gatedServiceCityPages, getServiceCityPair } from "@/data/service-city";
+import { SERVICE_CITY_CONTENT } from "@/data/service-city-content";
 import { cityHomeDescription, cityHomeTitle, cityRoofDescription, cityRoofTitle } from "@/lib/city-seo";
 import { socialMeta } from "@/lib/social";
 
@@ -87,13 +88,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   if (resolved.kind === "service-city") {
-    const pair = getServiceCityPair(resolved.slug)!;
-    const city = getCity(pair.citySlug)!;
-    const svc = getServiceBySlug(pair.serviceSlug)!;
-    const phone = phoneFor(city.stateAbbr).display;
-    const title = `${svc.shortTitle} in ${city.name}, ${city.stateAbbr}`;
-    const description = `${svc.shortTitle} in ${city.name}, ${city.stateAbbr}. Licensed OR & WA. Free estimates: ${phone}.`;
-    return { ...meta(title, description, `/${pair.slug}`), title: { absolute: title } };
+    const { metaTitle, metaDescription } = SERVICE_CITY_CONTENT[resolved.slug]!;
+    return { ...meta(metaTitle, metaDescription, `/${resolved.slug}`), title: { absolute: metaTitle } };
   }
 
   const city = getCity(resolved.slug)!;

@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
 import LastUpdated from "@/components/LastUpdated";
-import { pageDate } from "@/data/content-dates";
-import { absoluteUrl } from "@/lib/constants";
-import { getProject, publishedProjects } from "@/lib/projects";
+import { gatedServiceCityPages, projectsForPair, serviceCityLabel } from "@/data/service-city";
+import { CITIES, cityPath } from "@/lib/cities";
+import { absoluteUrl, phoneFor, SITE_URL } from "@/lib/constants";
+import { getProject, projectPlace, publishedProjects } from "@/lib/projects";
 import { webPageSchema } from "@/lib/schema";
+import { getServiceBySlug } from "@/lib/services";
 import { socialMeta } from "@/lib/social";
 
 export const dynamicParams = false;
@@ -21,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const project = getProject(slug);
   if (!project) return {};
   const title = project.title;
-  const description = `${project.work} in ${project.city}, ${project.state}.`;
+  const description = `${project.summary} ${projectPlace(project)}, ${project.date}. Real job photos.`;
   return {
     title,
     description,
@@ -35,8 +39,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = getProject(slug);
   if (!project) notFound();
 
-  const updated = pageDate(`/projects/${project.slug}`);
   const path = `/projects/${project.slug}`;
+  const services = [project.service, ...(project.alsoServices ?? [])]
+    .map((s) => getServiceBySlug(s))
+    .filter((s) => s !== undefined);
+  const places = CITIES.filter((c) => c.name === project.area || c.name === project.city);
+  const localPages = gatedServiceCityPages().filter((p) => projectsForPair(p).some((job) => job.slug === project.slug));
+  const allSmall = project.photos.every((ph) => ph.small);
 
   return (
     <main>
@@ -44,18 +53,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         data={[
           webPageSchema({
             name: project.title,
-            description: project.work,
+            description: project.summary,
             url: absoluteUrl(path),
-            dateModified: updated,
+            dateModified: project.updated,
           }),
           {
             "@context": "https://schema.org",
             "@type": "ImageGallery",
             name: project.title,
-            about: `${project.service} in ${project.city}, ${project.state}`,
+            about: `${services[0]?.shortTitle ?? project.title} in ${projectPlace(project)}`,
             image: project.photos.map((ph) => ({
               "@type": "ImageObject",
-              contentUrl: absoluteUrl(ph.src),
+              contentUrl: `${SITE_URL}${ph.src}`,
               description: ph.alt,
               contentLocation: { "@type": "City", name: project.city },
             })),
@@ -69,18 +78,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         ]}
       />
 
-      <section className="bg-white py-12">
+      <section className="bg-white pb-14 pt-4">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl font-extrabold text-gray-900">{project.title}</h1>
-          <p className="mt-2 text-gray-600">
-            {project.city}, {project.state} · {project.date}
+          <h1 className="max-w-3xl font-display text-3xl font-extrabold text-gray-900 sm:text-5xl">{project.title}</h1>
+          <p className="mt-3 text-gray-600">
+            {projectPlace(project)} · {project.date}
           </p>
-          <div className="mt-8 grid gap-8 lg:grid-cols-2">
+
+          <div className="mt-8 grid gap-8 md:grid-cols-2 lg:max-w-5xl">
             <div>
-              <h2 className="text-lg font-bold text-gray-900">The problem</h2>
-              <p className="mt-2 text-gray-700">{project.problem}</p>
-              <h2 className="mt-6 text-lg font-bold text-gray-900">What we did</h2>
-              <p className="mt-2 text-gray-700">{project.work}</p>
+              <h2 className="text-lg font-bold text-gray-900">What we found</h2>
+              <p className="mt-2 leading-relaxed text-gray-700">{project.problem}</p>
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-gray-900">What we did</h2>
+              <p className="mt-2 leading-relaxed text-gray-700">{project.work}</p>
               {project.materials ? (
                 <p className="mt-4 text-sm text-gray-600">
                   <span className="font-semibold">Materials:</span> {project.materials}
@@ -92,21 +104,55 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </p>
               ) : null}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {project.photos.map((ph) => (
-                <figure key={ph.src} className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface">
-                  <Image src={ph.src} alt={ph.alt} fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
-                  <figcaption className="absolute bottom-0 left-0 right-0 bg-black/50 px-3 py-1.5 text-xs font-medium uppercase tracking-wide text-white">
-                    {ph.stage}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
           </div>
+
+          {project.photoNote ? <p className="mt-8 text-sm text-gray-600">{project.photoNote}</p> : null}
+          <div className={`${project.photoNote ? "mt-3" : "mt-10"} grid grid-cols-2 gap-3 sm:gap-4 ${allSmall ? "max-w-5xl md:grid-cols-4" : "lg:grid-cols-4"}`}>
+            {project.photos.map((ph, i) => (
+              <figure key={ph.src} className="relative aspect-[4/5] overflow-hidden rounded-xl bg-surface">
+                <Image
+                  src={ph.src}
+                  alt={ph.alt}
+                  fill
+                  priority={i < 2}
+                  sizes={allSmall ? "(max-width: 767px) 48vw, 240px" : "(max-width: 1023px) 48vw, 300px"}
+                  className="object-cover"
+                />
+                <figcaption className="absolute left-3 top-3 rounded bg-black/65 px-2.5 py-1 text-xs font-semibold capitalize text-white">
+                  {ph.stage}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {localPages.map((p) => (
+              <Link key={p.slug} href={`/${p.slug}`} className="font-semibold text-brand hover:underline">
+                {serviceCityLabel(p)}
+              </Link>
+            ))}
+            {services.map((s) => (
+              <Link key={s.slug} href={`/${s.slug}`} className="font-semibold text-brand hover:underline">
+                {s.shortTitle}
+              </Link>
+            ))}
+            {places.map((c) => (
+              <Link key={c.slug} href={cityPath(c.slug)} className="font-semibold text-brand hover:underline">
+                Our work in {c.name}
+              </Link>
+            ))}
+          </p>
         </div>
       </section>
 
-      <LastUpdated date={updated} />
+      <CtaBand
+        heading="Got something like this?"
+        text="Tell us what you see. Estimates are free, itemized and come with no obligation."
+        phone={phoneFor(project.state)}
+      />
+      <div className="pt-10">
+        <LastUpdated date={project.updated} />
+      </div>
     </main>
   );
 }

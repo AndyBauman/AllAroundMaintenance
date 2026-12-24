@@ -5,18 +5,25 @@ import { DEFAULT_SERVICE_PROCESS, SERVICES, getServiceBySlug } from "@/lib/servi
 import { absoluteUrl, LEAD_FORM_ENABLED, PHONE, PHONE_HREF } from "@/lib/constants";
 import { serviceSchema } from "@/lib/schema";
 import { serviceFaqs } from "@/lib/faqs";
+import AreaLine, { AreaLineScript } from "@/components/AreaLine";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQSection from "@/components/FAQSection";
 import FAQJsonLd from "@/components/FAQJsonLd";
 import LastUpdated from "@/components/LastUpdated";
 import LeadCapture from "@/components/LeadCapture";
+import JobStories from "@/components/JobStories";
+import ProjectCards from "@/components/ProjectCards";
 import ReviewGrid from "@/components/ReviewGrid";
+import ReviewRatingLine from "@/components/ReviewRatingLine";
 import ServiceIcon from "@/components/ServiceIcon";
+import { CITY_REWRITE_PRIORITY } from "@/data/city-local";
 import { pageDate } from "@/data/content-dates";
 import { pricingHeadline, approvedPricing } from "@/data/pricing";
 import { guidesForService } from "@/data/guides";
+import { serviceCityLabel, serviceCityPagesForService } from "@/data/service-city";
 import { answerBlock, decisionTable, quickFacts } from "@/data/service-content";
+import { cityLabel, cityPath, getCity } from "@/lib/cities";
 import { reviewsForService } from "@/lib/reviews";
 import { projectsForService } from "@/lib/projects";
 
@@ -34,6 +41,8 @@ export default function ServicePage({ serviceSlug }: { serviceSlug: string }) {
   const relatedGuides = guidesForService(svc.slug);
   const price = pricingHeadline(svc.slug, svc.pricing);
   const approved = approvedPricing(svc.slug);
+  const localPages = serviceCityPagesForService(svc.slug);
+  const mainCities = CITY_REWRITE_PRIORITY.map((slug) => getCity(slug)).filter((c) => c !== undefined);
 
   return (
     <main>
@@ -69,8 +78,9 @@ export default function ServicePage({ serviceSlug }: { serviceSlug: string }) {
             <h1 className="font-display text-4xl font-extrabold text-white sm:text-5xl lg:text-6xl">
               {svc.heroHeading}
               <br />
-              <span className="text-accent">in Portland &amp; Vancouver</span>
+              <AreaLine className="text-accent">{"in Portland & Vancouver"}</AreaLine>
             </h1>
+            <AreaLineScript />
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/90">{answer}</p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <a
@@ -87,6 +97,7 @@ export default function ServicePage({ serviceSlug }: { serviceSlug: string }) {
                 {PHONE}
               </a>
             </div>
+            <ReviewRatingLine onDark className="mt-6 text-base text-white/85" />
           </div>
         </div>
       </section>
@@ -243,26 +254,46 @@ export default function ServicePage({ serviceSlug }: { serviceSlug: string }) {
 
       <ReviewGrid reviews={reviews} heading={`${svc.shortTitle} reviews`} limit={3} />
 
-      {projects.length > 0 ? (
-        <section className="bg-white py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-bold text-gray-900">Recent {svc.shortTitle} projects</h2>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-              {projects.slice(0, 4).map((p) => (
+      {projects.length === 1 ? (
+        <JobStories projects={projects} heading="A recent job" intro="Our photos, not stock." tone="white" />
+      ) : (
+        <ProjectCards projects={projects} heading="Recent jobs" intro="Our photos, not stock." />
+      )}
+
+      <section className="bg-surface py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-bold text-gray-900 sm:text-3xl">Where we work</h2>
+          {localPages.length > 0 ? (
+            <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
+              {localPages.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/projects/${p.slug}/`} className="font-semibold text-brand hover:underline">
-                    {p.title}
+                  <Link href={`/${p.slug}`} className="inline-flex items-center gap-2 text-lg font-semibold text-brand hover:underline">
+                    <ArrowRight className="h-5 w-5" aria-hidden />
+                    {serviceCityLabel(p)}
                   </Link>
-                  <span className="text-sm text-gray-600">
-                    {" "}
-                    · {p.city}, {p.state}
-                  </span>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-      ) : null}
+          ) : null}
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {mainCities.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={cityPath(c.slug)}
+                  className="inline-block rounded-full border border-brand/20 bg-white px-4 py-1.5 text-sm font-semibold text-brand hover:bg-brand/10"
+                >
+                  {cityLabel(c)}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/service-areas" className="inline-block rounded-full px-4 py-1.5 text-sm font-semibold text-brand hover:underline">
+                All service areas
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <FAQJsonLd faqs={svc.faqs} />
       <FAQSection faqs={faqs} heading={`${svc.shortTitle} FAQ`} />

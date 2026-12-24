@@ -3,7 +3,10 @@ import { SITE_NAME, LEGAL_NAME, PHONE, PHONE_WA, LICENSE_LINE, ESTIMATE_PATH, ab
 import { FACTS, estimateText, languagesText, mossGuaranteeText, schedulingText } from "./business-facts";
 import { publishedGuides } from "@/data/guides";
 import { LANGUAGE_PAGES } from "@/data/languages";
+import { gatedServiceCityPages, serviceCityLabel } from "@/data/service-city";
+import { SERVICE_CITY_CONTENT } from "@/data/service-city-content";
 import { CITIES, ROOF_CITY_SLUGS, cityLabel, cityPath, getCity, roofCityPath } from "./cities";
+import { projectPlace, publishedProjects } from "./projects";
 import { SERVICES } from "./services";
 
 /**
@@ -46,6 +49,18 @@ export function buildLlmsTxt(): string {
 
   for (const s of SERVICES) {
     lines.push(`- [${s.shortTitle}](${absoluteUrl(`/${s.slug}`)}): ${s.metaDescription.replace(/\s+/g, " ").trim()}`);
+  }
+
+  for (const p of gatedServiceCityPages()) {
+    lines.push(`- [${serviceCityLabel(p)}](${absoluteUrl(`/${p.slug}`)}): ${SERVICE_CITY_CONTENT[p.slug]!.metaDescription}`);
+  }
+
+  const projects = publishedProjects();
+  if (projects.length > 0) {
+    lines.push(``, `## Recent jobs`);
+    for (const p of projects) {
+      lines.push(`- [${p.title}](${absoluteUrl(`/projects/${p.slug}`)}): ${projectPlace(p)}, ${p.date}. ${p.summary}`);
+    }
   }
 
   lines.push(``, `## Service areas`);

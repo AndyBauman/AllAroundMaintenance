@@ -8,10 +8,13 @@ export default function CtaBand({
     ? "Estimates are free, itemized and come with no obligation. Call or request one online."
     : "Estimates are free, itemized and come with no obligation. Call and we'll set one up.",
   phone = { display: PHONE, href: PHONE_HREF },
+  button = { label: LEAD_FORM_ENABLED ? "Free Estimate Online →" : "How Estimates Work →", href: ESTIMATE_PATH },
 }: {
   heading?: string;
   text?: string;
   phone?: { display: string; href: string };
+  /** Pages with their own form point this at "#quote". */
+  button?: { label: string; href: string };
 }) {
   return (
     <section className="bg-brand py-16">
@@ -27,10 +30,10 @@ export default function CtaBand({
             {phone.display}
           </a>
           <Link
-            href={ESTIMATE_PATH}
+            href={button.href}
             className="inline-flex items-center justify-center rounded-xl bg-accent px-8 py-4 text-lg font-bold text-gray-950 transition hover:bg-accent-light"
           >
-            {LEAD_FORM_ENABLED ? "Free Estimate Online →" : "How Estimates Work →"}
+            {button.label}
           </Link>
         </div>
       </div>

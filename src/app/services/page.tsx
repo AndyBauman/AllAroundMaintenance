@@ -8,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import LastUpdated from "@/components/LastUpdated";
 import ServiceIcon from "@/components/ServiceIcon";
 import { pageDate } from "@/data/content-dates";
+import { gatedServiceCityPages, serviceCityLabel } from "@/data/service-city";
 import { absoluteUrl } from "@/lib/constants";
 import { SERVICES_PAGE_FAQS } from "@/lib/faqs";
 import { webPageSchema } from "@/lib/schema";
@@ -86,6 +87,26 @@ export default function ServicesPage() {
           </div>
         </section>
       ))}
+
+      <section className="bg-surface py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-bold text-gray-900">Near you</h2>
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+            {gatedServiceCityPages().map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`} className="font-semibold text-brand hover:underline">
+                  {serviceCityLabel(p)}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/service-areas" className="font-semibold text-brand hover:underline">
+                All service areas
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <FAQSection faqs={SERVICES_PAGE_FAQS} heading="Services FAQ" />
       <CtaBand />

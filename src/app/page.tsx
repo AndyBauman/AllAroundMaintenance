@@ -16,6 +16,7 @@ import Services from "@/components/Services";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import { pageDate } from "@/data/content-dates";
 import { hreflangLanguages } from "@/data/languages";
+import { gatedServiceCityPages, serviceCityLabel } from "@/data/service-city";
 import { cityPath } from "@/lib/cities";
 import { absoluteUrl } from "@/lib/constants";
 import { HOME_FAQS } from "@/lib/faqs";
@@ -82,6 +83,13 @@ export default function Home() {
             {" · "}
             <Link href="/service-areas" className="font-semibold text-brand hover:underline">All cities</Link>
           </p>
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            {gatedServiceCityPages().map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`} className="font-semibold text-brand hover:underline">{serviceCityLabel(p)}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

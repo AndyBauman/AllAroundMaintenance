@@ -10,8 +10,10 @@ Source: `docs/AAM-SEO-GEO-AEO.md` §9 (2026-11-26).
 - [ ] Business hours. Old site and Birdeye say Mon to Fri 8:00 to 6:00 (Birdeye adds Saturday by appointment); Angi says 8:00 to 5:30.
 - [ ] Public email address.
 - [ ] Whether either number receives texts.
-- [ ] Current Google rating, review count, date checked, and the profile URL.
-- [ ] Claimed profile URLs: Google, Yelp, BBB, Angi, Nextdoor, YouTube, X, Pinterest.
+- [x] Current Google rating, review count, date checked, and the profile URL. (4.9 from 137, read from the live profile Dec 23, 2026. Update `business.rating` when it moves.)
+- [ ] Claimed profile URLs: Yelp, BBB, Angi, Nextdoor, YouTube, X, Pinterest. (Google added Dec 23, 2026.)
+- [ ] Is (360) 772-0224 answered live during ad hours? The two Vancouver pages lead with it, like every other Washington page, and the Clark County ads will land there.
+- [ ] Alex to read `/privacy-policy/` before it is relied on. It lists what the site collects today: the quote form, Supabase, Resend, Vercel, and the tags Tag Manager loads.
 
 ## Proof and pricing
 
@@ -20,7 +22,7 @@ Source: `docs/AAM-SEO-GEO-AEO.md` §9 (2026-11-26).
 - [ ] Typical time on site per service (for Quick facts “Typical time” rows — currently hidden).
 - [ ] Confirm gutter-guard product recommendation (decision table notes this is pending).
 - [ ] Confirm soft-wash products used on siding (decision table notes this is pending).
-- [ ] `docs/project-intake.csv` filled in for the first 20 photo sets.
+- [ ] `docs/project-intake.csv` filled in for the first 20 photo sets. (6 jobs filled in Dec 23, 2026 from the location and time saved in the photo files.)
 - [ ] Confirmation that Alex reviews service pages and guides, for the "Reviewed by" line. (Set `business.founderReviewsContent = true` in `src/data/business.ts` when confirmed.)
 - [ ] After filling `docs/project-intake.csv`, approve which sets become `/projects/{slug}/` pages (and which photo replaces the homepage hero).
 
@@ -45,7 +47,8 @@ Drafts live in `src/data/guides/drafts.ts` and are not built until reviewed:
 - [ ] ZIP codes served (add rows to `SERVICE_ZIPS` in `src/data/city-local.ts` — table on `/service-areas/` stays hidden until then).
 - [ ] Per city: neighborhoods worked in most and any local facts the crew knows.
 - [ ] Confirm or correct Stage 6 `localNotes` for the first ten cities (Vancouver → Hillsboro) in `src/data/city-local.ts`.
-- [ ] Projects/reviews tagged by city + service so gated service-in-city pages (`gutter-cleaning-*-wa/or`, `moss-removal-*-wa/or`) can generate.
+- [ ] Projects/reviews tagged by city + service so gated service-in-city pages (`gutter-cleaning-*-wa/or`, `moss-removal-*-wa/or`) can generate. Live so far: gutter cleaning and handyman in Vancouver.
+- [ ] Photos of one roof moss job in Vancouver (before, during, after, location on). That unlocks a moss removal page for Vancouver; until then the moss ads there use the main page with a local heading.
 
 ## Off-site (not in-repo, but must match before publishing address/hours)
 

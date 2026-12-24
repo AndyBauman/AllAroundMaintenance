@@ -158,6 +158,9 @@ export function siteWideGraphSchema() {
     businessNode.hasMap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
       `${business.address.street}, ${business.address.city}, ${business.address.region} ${business.address.postalCode}`,
     )}`;
+  } else if (business.profiles.google.trim()) {
+    // Service-area business: no street address, so point at the Google Business Profile itself.
+    businessNode.hasMap = business.profiles.google;
   }
 
   const website: Record<string, unknown> = {

@@ -27,6 +27,19 @@ function jpegHasGps(buf) {
   return text.includes("GPS") && (text.includes("Exif") || text.includes("exif"));
 }
 
+/** Any EXIF or XMP block in a WebP. Ours are exported without either, so finding one is a mistake. */
+function webpHasMetadata(buf) {
+  if (buf.toString("latin1", 0, 4) !== "RIFF" || buf.toString("latin1", 8, 12) !== "WEBP") return false;
+  let i = 12;
+  while (i + 8 <= buf.length) {
+    const id = buf.toString("latin1", i, i + 4);
+    if (id === "EXIF" || id === "XMP ") return true;
+    const size = buf.readUInt32LE(i + 4);
+    i += 8 + size + (size % 2);
+  }
+  return false;
+}
+
 function main() {
   const files = walk(ROOT);
   if (files.length === 0) {
@@ -36,10 +49,10 @@ function main() {
   const bad = [];
   for (const file of files) {
     const buf = readFileSync(file);
-    if (jpegHasGps(buf)) bad.push(file);
+    if (jpegHasGps(buf) || webpHasMetadata(buf)) bad.push(file);
   }
   if (bad.length) {
-    console.error("GPS EXIF found — strip before shipping:");
+    console.error("Photo metadata found (it can hold the address) — strip before shipping:");
     for (const f of bad) console.error(`  ${f}`);
     process.exit(1);
   }

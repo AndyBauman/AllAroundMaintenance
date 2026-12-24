@@ -88,7 +88,6 @@ const DECISIONS: Record<string, DecisionTable> = {
       { label: "What we do first", a: "Clear, flush and inspect hangers and seams", b: "Confirm the gutters are sound before any guard talk" },
       { label: "Our default", a: "Start with a thorough cleaning and inspection", b: "Discuss only after we see how your gutters behave" },
     ],
-    note: "Guard products and pricing need owner approval before we publish a recommendation table with dollars.",
   },
   "gutter-repair-portland": {
     title: "Gutter repair or replacement?",
@@ -131,7 +130,6 @@ const DECISIONS: Record<string, DecisionTable> = {
       { label: "Typical use", a: "Concrete, driveways, tough grime on hard surfaces", b: "Siding, painted surfaces, and anywhere high pressure can scar" },
       { label: "Our default", a: "Match the method to the surface", b: "We will not blast soft materials — ask us which method fits your job" },
     ],
-    note: "Exact soft-wash chemical products are not listed until the owner confirms what the crew uses.",
   },
 };
 

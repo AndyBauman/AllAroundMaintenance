@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { PHONE, PHONE_HREF, PHONE_WA, PHONE_WA_HREF } from "@/lib/constants";
 import {
   HEARD_OPTIONS,
@@ -514,8 +515,14 @@ export default function QuoteForm({
           aria-busy={sending}
           className="mt-6 w-full rounded-xl bg-accent px-8 py-4 text-lg font-bold text-gray-950 shadow-md transition-all hover:bg-accent-light hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {sending ? "Sending…" : "Submit"}
+          {sending ? "Sending…" : "Send My Request"}
         </button>
+        <p className="mt-3 text-center text-sm text-gray-600">
+          We use your details to answer this request.{" "}
+          <Link href="/privacy-policy" className="underline hover:text-gray-900">
+            Privacy policy
+          </Link>
+        </p>
         <p className="mt-3 text-center text-sm text-gray-600">
           Or call{" "}
           <a href={PHONE_HREF} className="font-semibold text-brand hover:underline">
