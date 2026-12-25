@@ -23,10 +23,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Check the highlighted fields.", fieldErrors: leadFieldErrors(parsed.error) }, { status: 400 });
   }
 
-  const { company_website, rendered_at, ...stored } = parsed.data;
+  const { company_website, rendered_at, elapsed_ms, ...stored } = parsed.data;
   const spam = spamReason({
     honeypot: company_website,
     renderedAt: rendered_at,
+    elapsedMs: elapsed_ms,
     name: stored.name,
     message: stored.message,
   });

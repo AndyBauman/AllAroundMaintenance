@@ -227,6 +227,7 @@ export const quoteLeadSchema = z.object({
     const number = typeof value === "number" ? value : typeof value === "string" ? Number(value) : Number.NaN;
     return Number.isFinite(number) ? number : null;
   }, z.number().nullable()),
+  elapsed_ms: z.preprocess((value) => (typeof value === "number" && Number.isFinite(value) ? value : null), z.number().nullable()),
 }).superRefine((value, ctx) => {
   if (value.heard_from === REFERRAL_HEARD && !value.referral) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["referral"], message: "Enter the referral or referral code." });
@@ -254,12 +255,28 @@ export function leadFieldErrors(error: z.ZodError): Partial<Record<LeadField, st
   return out;
 }
 
-/** Bots get a normal success and nothing is stored. */
+/**
+ * Bots get a normal success and nothing is stored.
+ *
+ * `elapsedMs` is how long the form was open, timed in the visitor's own browser. Prefer it: comparing
+ * `renderedAt` with the server's clock drops real people whose device clock is off, or whose tab sat
+ * open for more than a day. `renderedAt` stays for pages loaded before `elapsedMs` was sent.
+ */
 export function spamReason(
-  input: { honeypot?: string | null; renderedAt?: number | null; name?: string | null; message?: string | null },
+  input: {
+    honeypot?: string | null;
+    renderedAt?: number | null;
+    elapsedMs?: number | null;
+    name?: string | null;
+    message?: string | null;
+  },
   now = Date.now(),
 ): string | null {
   if (input.honeypot?.trim()) return "honeypot";
+  if (typeof input.elapsedMs === "number" && Number.isFinite(input.elapsedMs)) {
+    if (input.elapsedMs < MIN_FILL_MS) return "timing";
+    return detectSpam({ name: input.name, message: input.message, honeypot: "", elapsedMs: input.elapsedMs });
+  }
   if (typeof input.renderedAt !== "number" || !Number.isFinite(input.renderedAt)) return "no_timestamp";
   const elapsed = now - input.renderedAt;
   if (elapsed < MIN_FILL_MS || elapsed > MAX_AGE_MS) return "timing";

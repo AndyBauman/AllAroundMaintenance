@@ -6,7 +6,7 @@ import type { QuoteLead } from "@/lib/lead";
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
 
-type StoredLead = Omit<QuoteLead, "company_website" | "rendered_at">;
+type StoredLead = Omit<QuoteLead, "company_website" | "rendered_at" | "elapsed_ms">;
 
 export type DeliveryResult = { ok: true } | { ok: false; status: number };
 
