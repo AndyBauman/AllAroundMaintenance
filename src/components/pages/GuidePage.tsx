@@ -4,7 +4,7 @@ import { ArrowRight, Phone } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import LastUpdated from "@/components/LastUpdated";
-import type { Guide, GuideBlock } from "@/data/guides";
+import { relatedGuides, type Guide, type GuideBlock } from "@/data/guides";
 import { absoluteUrl, ESTIMATE_PATH, PHONE, PHONE_HREF } from "@/lib/constants";
 import { hasPublicFile } from "@/lib/assets";
 import { blogPostingSchema } from "@/lib/schema";
@@ -64,6 +64,7 @@ function Block({ block }: { block: GuideBlock }) {
 export default function GuidePage({ guide }: { guide: Guide }) {
   const service = getServiceBySlug(guide.relatedService);
   const path = `/${guide.slug}`;
+  const next = relatedGuides(guide.slug);
   const showImage = guide.image && hasPublicFile(guide.image.src.replace(/^\//, ""));
 
   return (
@@ -134,6 +135,24 @@ export default function GuidePage({ guide }: { guide: Guide }) {
                 </a>
               </div>
             </aside>
+          ) : null}
+
+          {next.length > 0 ? (
+            <nav className="mt-12" aria-labelledby="read-next">
+              <h2 id="read-next" className="font-display text-xl font-bold text-gray-900">
+                Read next
+              </h2>
+              <ul className="mt-4 space-y-2">
+                {next.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={`/${g.slug}`} className="inline-flex items-center gap-2 font-medium text-brand hover:underline">
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                      {g.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           ) : null}
         </div>
       </article>

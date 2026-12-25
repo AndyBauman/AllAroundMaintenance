@@ -18,8 +18,10 @@ import ProjectCards from "@/components/ProjectCards";
 import ReviewGrid from "@/components/ReviewGrid";
 import ReviewRatingLine from "@/components/ReviewRatingLine";
 import ServiceIcon from "@/components/ServiceIcon";
-import { getCityLocal, publicSources } from "@/data/city-local";
+import { publicSources } from "@/data/city-local";
+import { cityPageLocal } from "@/data/city-pages";
 import { pageDate } from "@/data/content-dates";
+import { guidesForCity } from "@/data/guides";
 import { serviceCityLabel, serviceCityPagesForCity } from "@/data/service-city";
 import { projectsForCity } from "@/lib/projects";
 import { reviewsForCity } from "@/lib/reviews";
@@ -57,10 +59,10 @@ function NoteSources({ source }: { source: string }) {
  */
 export default function CityPage({ citySlug, focus = "home" }: { citySlug: string; focus?: "home" | "roof" }) {
   const city = getCity(citySlug)!;
-  const local = getCityLocal(city.slug);
+  const isRoof = focus === "roof";
+  const local = cityPageLocal(city.slug, focus);
   const phone = phoneFor(city.stateAbbr);
   const label = cityLabel(city);
-  const isRoof = focus === "roof";
   const path = isRoof ? roofCityPath(city.slug) : cityPath(city.slug);
   const noun = isRoof ? "Roof Maintenance" : "Home Maintenance";
   const faqs = cityFaqs(city, focus);
@@ -80,6 +82,7 @@ export default function CityPage({ citySlug, focus = "home" }: { citySlug: strin
   const reviews = reviewsForCity(city.name);
   const projects = projectsForCity(city.name);
   const localPages = serviceCityPagesForCity(city.slug);
+  const guides = guidesForCity(city.slug, focus);
   const updated = local?.updated ?? pageDate(path);
   const displayTitle = isRoof ? cityRoofTitle(city) : cityHomeTitle(city);
 
@@ -156,7 +159,9 @@ export default function CityPage({ citySlug, focus = "home" }: { citySlug: strin
       {local?.body?.length ? (
         <section className="bg-white py-12">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-bold text-gray-900 sm:text-3xl">Working in {city.name}</h2>
+            <h2 className="font-display text-2xl font-bold text-gray-900 sm:text-3xl">
+              {isRoof ? `What ${city.name} roofs are up against` : `Working in ${city.name}`}
+            </h2>
             {local.body.map((p) => (
               <p key={p.slice(0, 48)} className="mt-4 text-base leading-relaxed text-gray-700">
                 {p}
@@ -169,7 +174,9 @@ export default function CityPage({ citySlug, focus = "home" }: { citySlug: strin
       {local && local.localNotes.length > 0 ? (
         <section className="bg-surface py-12 sm:py-16">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-bold text-gray-900 sm:text-3xl">Local notes for {city.name}</h2>
+            <h2 className="font-display text-2xl font-bold text-gray-900 sm:text-3xl">
+              {isRoof ? `Good to know about roofs in ${city.name}` : `Local notes for ${city.name}`}
+            </h2>
             <ul className="mt-6 space-y-4">
               {local.localNotes.map((note) => (
                 <li key={note.text.slice(0, 64)} className="rounded-xl bg-white p-5 shadow-sm">
@@ -333,6 +340,23 @@ export default function CityPage({ citySlug, focus = "home" }: { citySlug: strin
           </div>
         </div>
       </section>
+
+      {guides.length > 0 ? (
+        <section className="bg-white py-12 sm:py-16">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-display text-2xl font-bold text-gray-900 sm:text-3xl">Guides worth reading first</h2>
+            <ul className="mt-6 space-y-3">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/${g.slug}`} className="text-lg font-semibold text-brand hover:underline">
+                    {g.title} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <ReviewGrid reviews={reviews} heading={`Reviews from ${city.name}`} limit={3} />
 

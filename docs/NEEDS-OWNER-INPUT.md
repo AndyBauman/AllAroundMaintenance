@@ -45,10 +45,16 @@ Drafts live in `src/data/guides/drafts.ts` and are not built until reviewed:
 
 - [ ] Native-speaker reviewers for the Russian (`/ru/`), Ukrainian (`/uk/`), and Spanish (`/es/`) pages. When approved, set `reviewed: true` on each entry in `src/data/languages.ts` (enables index + sitemap).
 - [ ] ZIP codes served (add rows to `SERVICE_ZIPS` in `src/data/city-local.ts` — table on `/service-areas/` stays hidden until then).
-- [ ] Per city: neighborhoods worked in most and any local facts the crew knows.
+- [ ] Per city: neighborhoods worked in most and any local facts the crew knows. (All 35 pages now have local copy from public sources; crew facts would make them better.)
 - [ ] Confirm or correct Stage 6 `localNotes` for the first ten cities (Vancouver → Hillsboro) in `src/data/city-local.ts`.
 - [ ] Projects/reviews tagged by city + service so gated service-in-city pages (`gutter-cleaning-*-wa/or`, `moss-removal-*-wa/or`) can generate. Live so far: gutter cleaning and handyman in Vancouver.
 - [ ] Photos of one roof moss job in Vancouver (before, during, after, location on). That unlocks a moss removal page for Vancouver; until then the moss ads there use the main page with a local heading.
+
+## SEO cleanup (Dec 24, 2026)
+
+- [ ] Alex or Andy to read the 25 rewritten city pages and the 5 roof pages. Local facts link to their public source; company facts come from `business-facts.ts`, `services.ts` and real jobs.
+- [ ] Alex or Andy to skim the longer sections in the 19 guides.
+- [ ] Any certificates or trade memberships the owner wants listed on the site.
 
 ## Off-site (not in-repo, but must match before publishing address/hours)
 

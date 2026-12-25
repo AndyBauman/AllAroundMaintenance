@@ -1,8 +1,10 @@
 /**
- * Per-city enrichment for Stage 6.
+ * Per-city copy. The first ten cities are below; the other 25 are in city-local-more.ts.
  * localNotes require an owner note or a public source URL/citation.
  * zips stay empty until Alex confirms — never invent ZIPs.
  */
+
+import { CITY_LOCAL_MORE } from "@/data/city-local-more";
 
 export type LocalNote = { text: string; source: string };
 
@@ -33,7 +35,7 @@ const NOAA_PDX_AIRPORT =
   "NWS Portland climate normals 1991–2020 (Portland International Airport): https://www.weather.gov/media/pqr/climate/ClimateBookPortland/pg145.pdf";
 const CENSUS_VANCOUVER = "U.S. Census Bureau QuickFacts / ACS 2019–2023, Vancouver city, Washington: https://www.census.gov/quickfacts/fact/table/vancouvercitywashington";
 
-export const CITY_LOCAL: Record<string, CityLocal> = {
+const FIRST_TEN: Record<string, CityLocal> = {
   vancouver: {
     zips: [],
     updated: "2026-12-23",
@@ -492,6 +494,9 @@ export const CITY_LOCAL: Record<string, CityLocal> = {
     ],
   },
 };
+
+/** Every city page has its own copy. content-rules.test.ts fails if one is missing or repeats another. */
+export const CITY_LOCAL: Record<string, CityLocal> = { ...FIRST_TEN, ...CITY_LOCAL_MORE };
 
 /** First-wave rewrite order from Stage 6. */
 export const CITY_REWRITE_PRIORITY = [

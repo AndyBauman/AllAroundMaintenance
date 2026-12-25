@@ -96,11 +96,14 @@ export default function QuoteForm({
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const renderedAt = useRef(0);
+  /** Browser timer, so a wrong device clock never makes a real person look like a bot. */
+  const openedAt = useRef(0);
   const honeypot = useRef<HTMLInputElement>(null);
   const thanksRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     renderedAt.current = Date.now();
+    openedAt.current = performance.now();
     captureAttribution();
   }, []);
 
@@ -146,6 +149,7 @@ export default function QuoteForm({
       ...attribution,
       company_website: honeypot.current?.value ?? "",
       rendered_at: renderedAt.current,
+      elapsed_ms: Math.round(performance.now() - openedAt.current),
     };
 
     const parsed = quoteLeadSchema.safeParse(payload);
@@ -174,7 +178,7 @@ export default function QuoteForm({
         throw new Error("send");
       }
 
-      const human = !(honeypot.current?.value ?? "").trim() && renderedAt.current > 0 && Date.now() - renderedAt.current >= 3000;
+      const human = !(honeypot.current?.value ?? "").trim() && payload.elapsed_ms >= 3000;
       if (human) {
         const w = window as Window & { dataLayer?: Record<string, unknown>[] };
         w.dataLayer = w.dataLayer || [];

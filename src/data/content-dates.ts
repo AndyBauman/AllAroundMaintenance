@@ -4,6 +4,8 @@
  * Stage 3 will also stamp dates on service/city data rows; this map remains the override.
  */
 import { business } from "@/data/business";
+import { CITY_LOCAL_MORE } from "@/data/city-local-more";
+import { ROOF_CITY_LOCAL } from "@/data/roof-city-local";
 
 /** Baseline from the Nov 13 performance/SEO cutover. */
 const BASELINE = "2026-11-13";
@@ -18,6 +20,8 @@ const STAGE_6 = "2026-11-26";
 const STAGE_7 = "2026-11-26";
 /** Google links, job photos, Vancouver pages, privacy page. */
 const LOCAL_PAGES = "2026-12-23";
+/** New copy for 25 city pages and the 5 roof pages, longer guides, more links to them. */
+const SEO_CLEANUP = "2026-12-24";
 
 const OVERRIDES: Record<string, string> = {
   "/": STAGE_1,
@@ -65,7 +69,7 @@ for (const slug of [
   OVERRIDES[`/${slug}`] = STAGE_4;
 }
 
-/** Restored guide slugs (Stage 5). */
+/** Guides. Restored in Stage 5, made longer on Dec 24. */
 for (const slug of [
   "8-roof-and-gutter-maintenance-tasks-for-winter",
   "cleaning-maintaining-decks",
@@ -87,7 +91,7 @@ for (const slug of [
   "why-is-moss-so-bad-for-your-roof",
   "year-round-home-maintenance",
 ]) {
-  OVERRIDES[`/${slug}`] = STAGE_5;
+  OVERRIDES[`/${slug}`] = SEO_CLEANUP;
 }
 
 /** First-wave city rewrites (Stage 6). */
@@ -127,6 +131,11 @@ for (const path of [
 ]) {
   OVERRIDES[path] = LOCAL_PAGES;
 }
+
+OVERRIDES["/guides"] = SEO_CLEANUP;
+OVERRIDES["/free-estimate"] = SEO_CLEANUP;
+for (const slug of Object.keys(CITY_LOCAL_MORE)) OVERRIDES[`/${slug}-home-maintenance`] = SEO_CLEANUP;
+for (const slug of Object.keys(ROOF_CITY_LOCAL)) OVERRIDES[`/roof-maintenance-${slug}`] = SEO_CLEANUP;
 
 /** Normalize to `/path` without trailing slash (except home `/`). */
 export function normalizePath(path: string): string {

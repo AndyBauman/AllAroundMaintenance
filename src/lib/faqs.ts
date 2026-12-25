@@ -9,7 +9,7 @@ import {
   paymentText,
   schedulingText,
 } from "./business-facts";
-import { getCityLocal } from "@/data/city-local";
+import { cityPageLocal } from "@/data/city-pages";
 import type { CityData } from "./cities";
 import { SERVICES, type ServiceData } from "./services";
 
@@ -73,13 +73,12 @@ export const HOME_FAQS: Faq[] = [
   },
 ];
 
-/** City-page FAQs. `focus: "roof"` produces the roof-maintenance variant. */
 /**
- * City FAQs must be city-specific (Stage 6). Shared answers live on /faq/.
- * Enriched cities pull from src/data/city-local.ts; others return no FAQ block.
+ * City FAQs are city-specific. Shared answers live on /faq/.
+ * `focus: "roof"` reads the roof page's own questions, never the home page's.
  */
-export function cityFaqs(city: CityData, _focus: "home" | "roof" = "home"): Faq[] {
-  const local = getCityLocal(city.slug);
+export function cityFaqs(city: CityData, focus: "home" | "roof" = "home"): Faq[] {
+  const local = cityPageLocal(city.slug, focus);
   if (!local?.faqs?.length) return [];
   return local.faqs.map((f) => ({ question: f.q, answer: f.a }));
 }

@@ -834,7 +834,7 @@ export const SERVICES: ServiceData[] = [
       { question: "Can I combine several small jobs in one visit?", answer: "Yes. Give us the whole list and we price it together, so you know the total before we start." },
       { question: "Do you mount TVs and shelves?", answer: "Yes. TV and shelf mounting is among the jobs we take." },
     ],
-    related: ["guest-ready-home-repairs", "drywall-installation", "plumbing-leaks"],
+    related: ["guest-ready-home-repairs", "drywall-installation", "cabinet-repair", "plumbing-leaks"],
   },
   {
     slug: "hoa-maintenance",
@@ -984,7 +984,7 @@ export const SERVICES: ServiceData[] = [
       { question: "Will I know the total cost up front?", answer: "Yes. We price the whole list together so you know the total before we start." },
       { question: "Can you add safety items for older guests or kids?", answer: "Yes. We install grab bars and handrails, take care of smoke and CO detectors, and handle childproofing." },
     ],
-    related: ["handyman-portland", "plumbing-leaks", "light-fixture-replacements"],
+    related: ["handyman-portland", "cabinet-repair", "plumbing-leaks", "light-fixture-replacements"],
   },
   {
     slug: "yard-cleanup",

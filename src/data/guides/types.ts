@@ -29,4 +29,6 @@ export type Guide = {
   /** Factual claims that still need Alex to confirm before treating as settled. */
   needsOwner?: string[];
   image?: { src: string; alt: string };
+  /** Guides to read next. Three show; the rest of the list fills in if this is short. */
+  related?: string[];
 };

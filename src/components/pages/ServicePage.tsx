@@ -23,7 +23,7 @@ import { pricingHeadline, approvedPricing } from "@/data/pricing";
 import { guidesForService } from "@/data/guides";
 import { serviceCityLabel, serviceCityPagesForService } from "@/data/service-city";
 import { answerBlock, decisionTable, quickFacts } from "@/data/service-content";
-import { cityLabel, cityPath, getCity } from "@/lib/cities";
+import { ROOF_CITY_SLUGS, cityLabel, cityPath, getCity, roofCityPath } from "@/lib/cities";
 import { reviewsForService } from "@/lib/reviews";
 import { projectsForService } from "@/lib/projects";
 
@@ -43,6 +43,7 @@ export default function ServicePage({ serviceSlug }: { serviceSlug: string }) {
   const approved = approvedPricing(svc.slug);
   const localPages = serviceCityPagesForService(svc.slug);
   const mainCities = CITY_REWRITE_PRIORITY.map((slug) => getCity(slug)).filter((c) => c !== undefined);
+  const roofCities = svc.group === "roofs" ? ROOF_CITY_SLUGS.map((slug) => getCity(slug)).filter((c) => c !== undefined) : [];
 
   return (
     <main>
@@ -274,6 +275,19 @@ export default function ServicePage({ serviceSlug }: { serviceSlug: string }) {
                 </li>
               ))}
             </ul>
+          ) : null}
+          {roofCities.length > 0 ? (
+            <p className="mt-5 text-gray-700">
+              Roof repair and moss removal, with local notes:{" "}
+              {roofCities.map((c, i) => (
+                <span key={c.slug}>
+                  {i > 0 ? ", " : ""}
+                  <Link href={roofCityPath(c.slug)} className="font-semibold text-brand hover:underline">
+                    {c.name}
+                  </Link>
+                </span>
+              ))}
+            </p>
           ) : null}
           <ul className="mt-5 flex flex-wrap gap-2">
             {mainCities.map((c) => (

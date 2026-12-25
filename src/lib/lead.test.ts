@@ -121,6 +121,19 @@ describe("spamReason", () => {
     expect(spamReason({ honeypot: "", renderedAt: NOW - 500, name: "Jordan Lee", message: "Gutters" }, NOW)).toBe("timing");
     expect(spamReason({ honeypot: "", renderedAt: NOW - 10_000, name: "Jordan Lee", message: "Gutters" }, NOW)).toBeNull();
   });
+
+  it("keeps a real request when the visitor's clock is wrong or the page sat open for days", () => {
+    const real = { honeypot: "", name: "Jordan Lee", message: "Gutters", elapsedMs: 45_000 };
+    expect(spamReason({ ...real, renderedAt: NOW + 10 * 60_000 }, NOW)).toBeNull();
+    expect(spamReason({ ...real, renderedAt: NOW - 3 * 24 * 60 * 60_000, elapsedMs: 3 * 24 * 60 * 60_000 }, NOW)).toBeNull();
+    expect(spamReason({ ...real, renderedAt: NOW - 10_000, elapsedMs: 400 }, NOW)).toBe("timing");
+  });
+
+  it("still uses the timestamp when the page did not time itself", () => {
+    const old = { honeypot: "", name: "Jordan Lee", message: "Gutters", elapsedMs: null };
+    expect(spamReason({ ...old, renderedAt: NOW - 10_000 }, NOW)).toBeNull();
+    expect(spamReason({ ...old, renderedAt: NOW - 3 * 24 * 60 * 60_000 }, NOW)).toBe("timing");
+  });
 });
 
 describe("firstName", () => {
