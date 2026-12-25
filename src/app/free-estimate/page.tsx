@@ -8,7 +8,7 @@ import LastUpdated from "@/components/LastUpdated";
 import LeadCapture from "@/components/LeadCapture";
 import { pageDate } from "@/data/content-dates";
 import { absoluteUrl, LEAD_FORM_ENABLED, LICENSE_LINE, PHONE, PHONE_HREF, PHONE_WA, PHONE_WA_HREF } from "@/lib/constants";
-import { PROCESS_STEPS, paymentText } from "@/lib/business-facts";
+import { FACTS, PROCESS_STEPS, paymentText } from "@/lib/business-facts";
 import { ESTIMATE_FAQS } from "@/lib/faqs";
 import { webPageSchema } from "@/lib/schema";
 import { socialMeta } from "@/lib/social";
@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/free-estimate" },
   ...socialMeta(TITLE, DESCRIPTION, "/free-estimate"),
 };
+
+/** The after-hours ads land here when nobody is at the phone, so this page asks for the form first. */
+const FORM_FIRST_STEP = `Send the form or call. We respond ${FACTS.responseTime}.`;
 
 export default function FreeEstimatePage() {
   return (
@@ -42,8 +45,7 @@ export default function FreeEstimatePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="font-display text-4xl font-extrabold text-gray-900 sm:text-5xl">Get a Free Estimate</h1>
           <p className="mt-4 max-w-2xl text-lg text-gray-600">
-            Free, itemized and no obligation. {LEAD_FORM_ENABLED ? "Tell us" : "Call and tell us"} what&apos;s going on and
-            we&apos;ll respond the same day.
+            Free, itemized and no obligation. Send the form any time, day or night, and we&apos;ll get back to you.
           </p>
 
           <div className="mt-10 grid items-start gap-12 lg:grid-cols-2">
@@ -73,7 +75,7 @@ export default function FreeEstimatePage() {
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white">{step.step}</span>
                     <div>
                       <h3 className="font-bold text-gray-900">{step.title}</h3>
-                      <p className="mt-1 text-gray-600">{step.description}</p>
+                      <p className="mt-1 text-gray-600">{step.step === "01" ? FORM_FIRST_STEP : step.description}</p>
                     </div>
                   </li>
                 ))}

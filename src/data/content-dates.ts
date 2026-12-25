@@ -21,7 +21,7 @@ const OVERRIDES: Record<string, string> = {
   "/": STAGE_1,
   "/about-us": STAGE_7,
   "/services": STAGE_1,
-  "/free-estimate": STAGE_1,
+  "/free-estimate": "2026-12-24",
   "/faq": BASELINE,
   "/service-areas": STAGE_6,
   "/reviews": STAGE_3,
